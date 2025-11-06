@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <div class="metric">
+    <div class="value">{{ results.overall_score }}%</div>
+    <div class="label">ATS Match</div>
+  </div>
+  <h2>Analysis Results</h2>
+  <div class="scores">
+    <div class="meter">
+      <div class="meter-label">
+        <span>Skills Score</span>
+        <span>{{ results.skills_score }}%</span>
+      </div>
+      <div class="meter-bar" data-value="{{ results.skills_score }}"></div>
+    </div>
+    <div class="meter">
+      <div class="meter-label">
+        <span>Education Score</span>
+        <span>{{ results.education_score }}%</span>
+      </div>
+      <div class="meter-bar" data-value="{{ results.education_score }}"></div>
+    </div>
+    <div class="meter">
+      <div class="meter-label">
+        <span>Experience Score</span>
+        <span>{{ results.experience_score }}%</span>
+      </div>
+      <div class="meter-bar" data-value="{{ results.experience_score }}"></div>
+    </div>
+    <div class="meter meter-overall">
+      <div class="meter-label">
+        <span>Overall Score</span>
+        <span>{{ results.overall_score }}%</span>
+      </div>
+      <div class="meter-bar" data-value="{{ results.overall_score }}"></div>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div>
+      <h3>Matched Skills <span class="badge success">{{ results.matched_skills|length }}</span></h3>
+      <ul class="chips">
+        {% for s in results.matched_skills %}
+        <li class="chip chip-success">{{ s }}</li>
+        {% else %}
+        <li class="muted">None</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3>Missing Skills <span class="badge warn">{{ results.missing_skills|length }}</span></h3>
+      <ul class="chips">
+        {% for s in results.missing_skills %}
+        <li class="chip chip-warn">{{ s }}</li>
+        {% else %}
+        <li class="muted">None</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <h3>Recommendations</h3>
+    <ul class="list">
+      {% for r in recommendations %}
+      <li>{{ r }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <p><a class="btn" href="{{ url_for('main.index') }}">Analyze another resume</a></p>
+</section>
+
+<script>
+  document.querySelectorAll('.meter-bar').forEach(function(bar){
+    var value = parseFloat(bar.getAttribute('data-value')) || 0;
+    requestAnimationFrame(function(){ bar.style.setProperty('--value', value + '%'); });
+  });
+</script>
+{% endblock %}
+

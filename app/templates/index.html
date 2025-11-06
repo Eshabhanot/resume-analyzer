@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card hero">
+    <div class="hero-text">
+        <h2>Analyze Your Resume in Seconds</h2>
+        <p>Upload your resume and paste the job description to see matched and missing skills with a clear score.</p>
+    </div>
+</section>
+
+<section class="card form-card">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      <div class="alert">
+        {% for message in messages %}
+          <p>{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('main.analyze') }}" method="post" enctype="multipart/form-data" class="grid-2">
+        <div>
+            <label>Upload Resume (PDF/DOC/DOCX)</label>
+            <input class="input" type="file" name="resume" accept=".pdf,.doc,.docx" required>
+            <small class="hint">Max 5 MB. English only.</small>
+        </div>
+        <div>
+            <label>Paste Job Description</label>
+            <textarea class="textarea" name="jd_text" rows="12" placeholder="Paste job description here..." required></textarea>
+            <small class="hint">Tip: Include required and preferred skills for better results.</small>
+        </div>
+        <div class="grid-span-2">
+            <button class="btn btn-primary" type="submit">Analyze Resume</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
+
